@@ -1,0 +1,125 @@
+<Window x:Class="VelosipedDrive.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ВелосипедДрайв — магазин велосипедов" Height="760" Width="1200"
+        MinHeight="620" MinWidth="950" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="78"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#E7E4F2" BorderThickness="0,0,0,1">
+            <DockPanel Margin="22,10">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <Border Width="48" Height="48" Background="#6A5ACD" CornerRadius="10" Margin="0,0,12,0">
+                        <TextBlock Text="В" Foreground="White" FontSize="28" FontWeight="Bold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="ВелосипедДрайв" FontSize="23" FontWeight="Bold" Foreground="#24233A"/>
+                        <TextBlock Text="Магазин велосипедов" Foreground="#777486" FontSize="12"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="CurrentUserText" VerticalAlignment="Center" Margin="8"
+                               Foreground="#24233A" FontWeight="SemiBold"/>
+                    <Button x:Name="OrdersButton" Content="Заказы" Visibility="Collapsed" Click="OrdersButton_Click"/>
+                    <Button x:Name="LogoutButton" Content="Выйти" Visibility="Collapsed" Click="LogoutButton_Click"
+                            Background="#4B0082"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Background="#F7F6FC">
+            <Border x:Name="LoginPanel" Width="420" Padding="30" Background="White"
+                    CornerRadius="14" BorderBrush="#E5E2F0" BorderThickness="1"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="Вход в систему" FontSize="26" FontWeight="Bold" Margin="0,0,0,6"/>
+                    <TextBlock Text="Введите логин и пароль из базы данных" Foreground="#777486" Margin="0,0,0,18"/>
+                    <TextBlock Text="Логин"/>
+                    <TextBox x:Name="LoginTextBox" Margin="0,4,0,12"/>
+                    <TextBlock Text="Пароль"/>
+                    <PasswordBox x:Name="PasswordInput" Padding="8,6" Margin="4"/>
+                    <Button Content="Войти" Click="LoginButton_Click" Background="#4B0082" Margin="4,14,4,4"/>
+                    <Button Content="Продолжить как гость" Click="GuestButton_Click"
+                            Background="#6A5ACD" Margin="4"/>
+                    <TextBlock Text="Гость может просматривать каталог без поиска и фильтров."
+                               TextWrapping="Wrap" Foreground="#777486" FontSize="12" Margin="4,12,4,0"/>
+                </StackPanel>
+            </Border>
+
+            <Grid x:Name="CatalogPanel" Visibility="Collapsed" Margin="18">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Margin="4,0,4,10">
+                    <TextBlock Text="Каталог велосипедов" FontSize="27" FontWeight="Bold"/>
+                    <TextBlock Text="Актуальные цены, скидки и наличие" Foreground="#777486" Margin="0,3,0,0"/>
+                </StackPanel>
+                <DockPanel Grid.Row="1" Margin="0,0,0,8" LastChildFill="True">
+                    <StackPanel x:Name="AdminButtons" Orientation="Horizontal" DockPanel.Dock="Right" Visibility="Collapsed">
+                        <Button Content="Добавить товар" Click="AddProductButton_Click" Background="#4B0082"/>
+                        <Button Content="Изменить" Click="EditProductButton_Click"/>
+                        <Button Content="Удалить" Click="DeleteProductButton_Click" Background="#8D355A"/>
+                    </StackPanel>
+                    <StackPanel x:Name="SearchPanel" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+                        <TextBox x:Name="SearchTextBox" Width="250" ToolTip="Поиск по названию или артикулу"/>
+                        <ComboBox x:Name="CategoryComboBox" Width="190" Margin="4" Padding="7" SelectionChanged="CategoryComboBox_SelectionChanged"/>
+                        <ComboBox x:Name="SortComboBox" Width="180" Margin="4" Padding="7" SelectionChanged="SortComboBox_SelectionChanged">
+                            <ComboBoxItem Content="Без сортировки" IsSelected="True"/>
+                            <ComboBoxItem Content="Цена по возрастанию"/>
+                            <ComboBoxItem Content="Цена по убыванию"/>
+                            <ComboBoxItem Content="Название А–Я"/>
+                            <ComboBoxItem Content="Скидка по убыванию"/>
+                        </ComboBox>
+                        <Button Content="Найти" Click="SearchButton_Click" Background="#4B0082"/>
+                        <Button Content="Сбросить" Click="ResetSearchButton_Click"/>
+                    </StackPanel>
+                </DockPanel>
+                <DataGrid x:Name="ProductsGrid" Grid.Row="2" SelectionMode="Single" SelectionUnit="FullRow"
+                          IsReadOnly="True" AutoGenerateColumns="False" CanUserSortColumns="True"
+                          Sorting="ProductsGrid_Sorting">
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="White"/>
+                            <Setter Property="Foreground" Value="#24233A"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Discount}" Value="16">
+                                    <Setter Property="Background" Value="#483D8B"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding HasHighDiscount}" Value="True">
+                                    <Setter Property="Background" Value="#483D8B"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="Фото" Width="90" CanUserSort="False">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source="{Binding PhotoPath}" Width="72" Height="58" Stretch="Uniform"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" Width="90"/>
+                        <DataGridTextColumn Header="Наименование" Binding="{Binding ProductName}" Width="2*"/>
+                        <DataGridTextColumn Header="Категория" Binding="{Binding Category.CategoryName}" Width="170"/>
+                        <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="2*"/>
+                        <DataGridTextColumn Header="Производитель" Binding="{Binding Manufacturer.ManufacturerName}" Width="130"/>
+                        <DataGridTextColumn Header="Поставщик" Binding="{Binding Supplier.SupplierName}" Width="130"/>
+                        <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N2} ₽}" Width="100"/>
+                        <DataGridTextColumn Header="Цена со скидкой" Binding="{Binding DiscountedPrice, StringFormat={}{0:N2} ₽}" Width="120"/>
+                        <DataGridTextColumn Header="Ед." Binding="{Binding Unit}" Width="55"/>
+                        <DataGridTextColumn Header="На складе" Binding="{Binding StockQuantity}" Width="80"/>
+                        <DataGridTextColumn Header="Скидка" Binding="{Binding DiscountText}" Width="70"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

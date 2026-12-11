@@ -1,0 +1,29 @@
+<Window x:Class="VelosipedDrive.Views.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказы" Height="620" Width="1100" MinWidth="900" WindowStartupLocation="CenterOwner" Background="#F7F6FC">
+    <Grid Margin="18">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Margin="4,0,4,12">
+            <TextBlock x:Name="TitleText" Text="Заказы" FontSize="26" FontWeight="Bold"/>
+            <TextBlock Text="Список заказов из базы данных" Foreground="#777486" Margin="0,4,0,0"/>
+        </StackPanel>
+        <StackPanel x:Name="EditButtons" Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8" Visibility="Collapsed">
+            <Button Content="Добавить заказ" Click="AddButton_Click" Background="#4B0082"/>
+            <Button Content="Редактировать" Click="EditButton_Click"/>
+            <Button Content="Удалить" Click="DeleteButton_Click" Background="#8D355A"/>
+            <Button Content="Обновить" Click="RefreshButton_Click"/>
+        </StackPanel>
+        <DataGrid x:Name="OrdersGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№ заказа" Binding="{Binding OrderId}" Width="75"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding Customer.FullName}" Width="190"/>
+                <DataGridTextColumn Header="Дата заказа" Binding="{Binding OrderDate, StringFormat={}{0:dd.MM.yyyy}}" Width="110"/>
+                <DataGridTextColumn Header="Дата доставки" Binding="{Binding DeliveryDate, StringFormat={}{0:dd.MM.yyyy}}" Width="110"/>
+                <DataGridTextColumn Header="Пункт выдачи" Binding="{Binding PickupPoint.Address}" Width="*"/>
+                <DataGridTextColumn Header="Код получения" Binding="{Binding PickupCode}" Width="110"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

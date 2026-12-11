@@ -1,0 +1,41 @@
+<Window x:Class="VelosipedDrive.Views.OrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Карточка заказа" Height="490" Width="650" WindowStartupLocation="CenterOwner" Background="#F7F6FC">
+    <Grid Margin="18">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel Margin="4,0,4,12">
+            <TextBlock x:Name="TitleText" Text="Карточка заказа" FontSize="25" FontWeight="Bold"/>
+            <TextBlock Text="Укажите клиента, даты и пункт выдачи" Foreground="#777486" Margin="0,4,0,0"/>
+        </StackPanel>
+        <Border Grid.Row="1" Background="White" BorderBrush="#E5E2F0" BorderThickness="1" CornerRadius="10" Padding="16">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Клиент" Grid.Row="0" VerticalAlignment="Center" Margin="4"/>
+                <ComboBox x:Name="CustomerBox" Grid.Row="0" Grid.Column="1" Margin="4" Padding="7" DisplayMemberPath="FullName" SelectedValuePath="UserId"/>
+                <TextBlock Text="Пункт выдачи" Grid.Row="1" VerticalAlignment="Center" Margin="4"/>
+                <ComboBox x:Name="PickupBox" Grid.Row="1" Grid.Column="1" Margin="4" Padding="7" DisplayMemberPath="Address" SelectedValuePath="PickupPointId"/>
+                <TextBlock Text="Дата заказа" Grid.Row="2" VerticalAlignment="Center" Margin="4"/>
+                <DatePicker x:Name="OrderDatePicker" Grid.Row="2" Grid.Column="1" Margin="4"/>
+                <TextBlock Text="Дата доставки" Grid.Row="3" VerticalAlignment="Center" Margin="4"/>
+                <DatePicker x:Name="DeliveryDatePicker" Grid.Row="3" Grid.Column="1" Margin="4"/>
+                <TextBlock Text="Код получения" Grid.Row="4" VerticalAlignment="Center" Margin="4"/>
+                <TextBox x:Name="PickupCodeBox" Grid.Row="4" Grid.Column="1"/>
+                <TextBlock Text="Статус" Grid.Row="5" VerticalAlignment="Center" Margin="4"/>
+                <ComboBox x:Name="StatusBox" Grid.Row="5" Grid.Column="1" Margin="4" Padding="7">
+                    <ComboBoxItem Content="Новый"/>
+                    <ComboBoxItem Content="Завершен"/>
+                    <ComboBoxItem Content="Отменен"/>
+                </ComboBox>
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="4,12,4,0">
+            <Button Content="Отмена" Click="CancelButton_Click" Background="#E9E7F5" Foreground="#34304A" Width="110"/>
+            <Button Content="Сохранить" Click="SaveButton_Click" Background="#4B0082" Width="130"/>
+        </StackPanel>
+    </Grid>
+</Window>
